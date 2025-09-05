@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package demo;
+option go_package = "gen/demo";
+
+message QueryRequest {
+  string request_id = 1;
+  SourceId source_id = 2;
+}
+
+message QueryBulkRequest {
+  string request_id = 1;
+  repeated SourceId source_id = 2;
+}
+
+message QueryResponse {
+  string request_id = 1;
+  SourceId source_id = 2;
+  uint64 correlation_id = 3;
+}
+
+message QueryBulkResponse {
+  string request_id = 1;
+  repeated SourceId source_id = 2;
+  uint64 correlation_id = 3;
+}
+
+message SourceId {
+  string id = 1;
+  string type = 2;
+}
+
+service Demo {
+  rpc Query(QueryRequest) returns (QueryResponse) {}
+  rpc QueryServerStream(QueryBulkRequest) returns (stream QueryResponse) {}
+  // rpc QueryClientStream(stream QueryRequest) returns (QueryBulkResponse) {}
+  rpc QueryStream(stream QueryRequest) returns (stream QueryResponse) {}
+  rpc QueryStreamBulk(stream QueryBulkRequest) returns (stream QueryBulkResponse) {}
+}
