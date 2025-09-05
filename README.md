@@ -22,3 +22,6 @@ const (
 ```sh
 make client
 ```
+
+### Example output
+![Screenshot](./images/Screenshot.png)
